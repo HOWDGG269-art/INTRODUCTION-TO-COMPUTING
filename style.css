@@ -1,17 +1,4 @@
-/* ================================================================
-   style.css | Campus Corner Sari-Sari Store: Google Playbook
-   ----------------------------------------------------------------
-   Design notes (why it looks hand-made, not machine-made):
-   - Warm paper palette pulled from real signboard paint, not a
-     cool corporate navy/grey.
-   - Three typefaces with different jobs: a characterful grotesque
-     for headings, a serif for body copy, and a marker pen for the
-     little handwritten notes only humans would add.
-   - Sharp-ish corners (2-4px), hard offset shadows, dashed rules
-     and slight rotations: things that were drawn, not generated.
-   - Rhythm is deliberately uneven. Sections are not all the same
-     height and cards do not all sit on one tidy baseline.
-   ================================================================ */
+
 
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap");
 
@@ -54,8 +41,6 @@ body {
   line-height: 1.7;
   color: var(--ink);
   background-color: var(--paper);
-  /* A faint grain over the whole page. This one line does most of
-     the work of making the site feel printed rather than rendered. */
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23g)' opacity='0.28'/></svg>");
   background-repeat: repeat;
 }
@@ -72,8 +57,6 @@ h1 { font-size: clamp(2.1rem, 5.4vw, 3.4rem); font-weight: 800; }
 h2 { font-size: clamp(1.55rem, 3.2vw, 2.1rem); font-weight: 700; }
 h3 { font-size: 1.15rem; font-weight: 700; }
 
-/* The marker underline under every section heading. Cheap, and it
-   instantly stops the page looking like a template. */
 h2::after {
   content: "";
   display: block;
@@ -100,8 +83,6 @@ figcaption {
   transform: rotate(-0.8deg);
 }
 
-/* Small handwritten label that sits above a heading. Use in HTML as
-   <p class="eyebrow">the problem</p> */
 .eyebrow {
   font-family: var(--font-hand);
   font-size: 1.3rem;
@@ -151,7 +132,6 @@ figcaption {
 }
 .nav-links a:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
 
-/* Active page gets a marker underline instead of a filled pill */
 .nav-links a[aria-current="page"] {
   color: var(--sign);
   font-weight: 700;
@@ -193,8 +173,6 @@ figcaption {
   align-items: start;   /* cards get their natural height, not all equal */
 }
 
-/* Staggered cards: every second one drops down a little.
-   This is the single biggest "a human laid this out" cue. */
 @media (min-width: 780px) {
   .grid > .card:nth-child(even) { transform: translateY(1.4rem); }
   .section { padding-bottom: 5rem; }   /* room for the dropped cards */
@@ -210,7 +188,6 @@ figcaption {
 }
 .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.75rem; align-items: center; }
 
-/* Photos treated like snapshots pinned to a board */
 .hero figure img,
 .hero img {
   border: 7px solid #fff;
@@ -222,7 +199,6 @@ figcaption {
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.5rem; }
 
-/* Hard offset shadow = a sticker, not a gradient */
 .btn {
   display: inline-block;
   padding: 0.65rem 1.25rem;
@@ -268,7 +244,6 @@ figcaption {
   padding: 1.5rem 1.4rem;
   box-shadow: 3px 3px 0 rgba(31, 27, 22, 0.07);
 }
-/* Label the two boxes like a stamped tag instead of a colour bar */
 .compare h3 {
   display: inline-block;
   font-size: 0.82rem;
@@ -289,8 +264,6 @@ figcaption {
 /* 7. WORKFLOW STEPS */
 .step { display: grid; grid-template-columns: 3.75rem 1fr; gap: 1.5rem; }
 
-/* The number is drawn, not printed: dashed circle, marker font, a
-   slight tilt, and a second colour peeking out behind it. */
 .step-num {
   position: relative;
   width: 3.25rem;
@@ -320,7 +293,7 @@ caption {
   padding-bottom: 0.45rem;
 }
 th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.85rem; }
-/* Ledger rules: a heavy line under the header, hair lines between rows */
+
 th {
   font-family: var(--font-head);
   font-size: 0.78rem;
@@ -334,7 +307,6 @@ th {
 td { border-bottom: 1px solid var(--line); }
 tbody tr:nth-child(even) td { background: #fdfaf1; }
 
-/* Code looks like a printout, not a terminal */
 pre {
   background: #fffdf5;
   color: var(--ink);
@@ -427,13 +399,7 @@ p code, li code, td code {
 }
 
 
-/* ================================================================
-   12. MOBILE WIDTH + RESPONSIVE LAYOUT FIX
-   ----------------------------------------------------------------
-   Keeps every main page region at the viewport width and prevents
-   grid/flex children from forcing the document into a narrow column.
-   Existing desktop styling remains in place.
-   ================================================================ */
+/* 12. MOBILE WIDTH + RESPONSIVE LAYOUT FIX*/
 
 html {
   width: 100%;
