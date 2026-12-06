@@ -1,0 +1,678 @@
+/* ================================================================
+   style.css | Campus Corner Sari-Sari Store: Google Playbook
+   ----------------------------------------------------------------
+   Design notes (why it looks hand-made, not machine-made):
+   - Warm paper palette pulled from real signboard paint, not a
+     cool corporate navy/grey.
+   - Three typefaces with different jobs: a characterful grotesque
+     for headings, a serif for body copy, and a marker pen for the
+     little handwritten notes only humans would add.
+   - Sharp-ish corners (2-4px), hard offset shadows, dashed rules
+     and slight rotations: things that were drawn, not generated.
+   - Rhythm is deliberately uneven. Sections are not all the same
+     height and cards do not all sit on one tidy baseline.
+   ================================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap");
+
+/* 1. VARIABLES */
+:root {
+  --ink:       #1f1b16;   /* warm near-black, not navy */
+  --ink-soft:  #6b6153;
+  --paper:     #faf6ec;   /* cream, the colour of cheap newsprint */
+  --paper-2:   #f2ead9;   /* deeper cream for alternate sections */
+  --card:      #fffdf7;
+
+  --sign:      #f5b800;   /* signboard yellow */
+  --sign-deep: #e0a800;   /* the same yellow, dark enough to draw with */
+  --red:       #c8362a;   /* tarpaulin red */
+  --green:     #14603f;   /* bottle green */
+  --blue:      #1f4e9c;   /* tarp blue */
+
+  --line:      #ddd2bd;   /* warm border, never grey */
+
+  --radius:    3px;
+  --radius-lg: 6px;
+  --max:       1080px;
+
+  --font-head: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+
+  /* Reusable hand-drawn stroke, used for the checklist ticks */
+  --tick: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2.5 8.5 L6.5 12.5 L13.5 3.5' fill='none' stroke='%2314603f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+
+/* 2. BASE */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 5.5rem; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.125rem;          /* serif needs a touch more size */
+  line-height: 1.7;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* A faint grain over the whole page. This one line does most of
+     the work of making the site feel printed rather than rendered. */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23g)' opacity='0.28'/></svg>");
+  background-repeat: repeat;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  line-height: 1.12;
+  margin: 0 0 0.6rem;
+  letter-spacing: -0.015em;
+}
+h1 { font-size: clamp(2.1rem, 5.4vw, 3.4rem); font-weight: 800; }
+h2 { font-size: clamp(1.55rem, 3.2vw, 2.1rem); font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+
+/* The marker underline under every section heading. Cheap, and it
+   instantly stops the page looking like a template. */
+h2::after {
+  content: "";
+  display: block;
+  width: 5.5rem;
+  height: 4px;
+  margin-top: 0.75rem;
+  border-radius: 99px;
+  background: var(--sign-deep);
+}
+
+p { margin: 0 0 1rem; max-width: 66ch; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:hover { color: var(--red); }
+
+::selection { background: var(--sign); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+figure { margin: 0; }
+figcaption {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  margin-top: 0.75rem;
+  transform: rotate(-0.8deg);
+}
+
+/* Small handwritten label that sits above a heading. Use in HTML as
+   <p class="eyebrow">the problem</p> */
+.eyebrow {
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  color: var(--red);
+  margin: 0 0 0.15rem;
+  transform: rotate(-1.4deg);
+  transform-origin: left center;
+}
+
+/* 3. STICKY NAV */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--ink);
+  border-bottom: 3px solid var(--sign);
+}
+.main-nav {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0.8rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+.brand {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  text-decoration: none;
+}
+.nav-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.15rem; }
+.nav-links a {
+  position: relative;
+  display: block;
+  padding: 0.45rem 0.85rem;
+  color: #e8e0d0;
+  text-decoration: none;
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: var(--radius);
+}
+.nav-links a:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+/* Active page gets a marker underline instead of a filled pill */
+.nav-links a[aria-current="page"] {
+  color: var(--sign);
+  font-weight: 700;
+  background: none;
+}
+.nav-links a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.2rem;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--sign-deep);
+}
+.main-nav :focus-visible { outline-color: var(--sign); }
+
+/* 4. LAYOUT — note the deliberately uneven vertical rhythm */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+
+.section { padding: 3.75rem 0; }
+.section-alt {
+  padding: 4.5rem 0;
+  background: var(--paper-2);
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+}
+
+.lead {
+  font-size: 1.25rem;
+  color: var(--ink-soft);
+  max-width: 60ch;
+}
+
+.grid {
+  display: grid;
+  gap: 1.35rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: start;   /* cards get their natural height, not all equal */
+}
+
+/* Staggered cards: every second one drops down a little.
+   This is the single biggest "a human laid this out" cue. */
+@media (min-width: 780px) {
+  .grid > .card:nth-child(even) { transform: translateY(1.4rem); }
+  .section { padding-bottom: 5rem; }   /* room for the dropped cards */
+}
+
+.split { display: grid; gap: 2.5rem; grid-template-columns: 1fr 1fr; align-items: start; }
+
+/* 5. HERO */
+.hero {
+  padding: 3.5rem 0 3rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.75rem; align-items: center; }
+
+/* Photos treated like snapshots pinned to a board */
+.hero figure img,
+.hero img {
+  border: 7px solid #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 0 rgba(31, 27, 22, 0.14), 7px 9px 0 rgba(31, 27, 22, 0.09);
+  transform: rotate(-1.2deg);
+}
+.hero figure { transform: rotate(1deg); }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.5rem; }
+
+/* Hard offset shadow = a sticker, not a gradient */
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  background: var(--blue);
+  color: #fff;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn:hover {
+  background: #1a4287;
+  color: #fff;
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+
+.btn-alt { background: var(--sign); color: var(--ink); }
+.btn-alt:hover { background: var(--sign-deep); color: var(--ink); }
+
+/* 6. CARDS AND COMPARE BOXES */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.35rem 1.4rem;
+  box-shadow: 3px 3px 0 rgba(31, 27, 22, 0.07);
+}
+.section-alt .card { background: var(--card); }
+.card p:last-child { margin-bottom: 0; }
+.card a { font-family: var(--font-head); font-size: 0.95rem; font-weight: 600; }
+
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.75rem; }
+.compare article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.4rem;
+  box-shadow: 3px 3px 0 rgba(31, 27, 22, 0.07);
+}
+/* Label the two boxes like a stamped tag instead of a colour bar */
+.compare h3 {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.6rem;
+  margin: 0 0 1rem;
+  border-radius: 2px;
+  transform: rotate(-1deg);
+}
+.compare .problem h3  { background: #f7dfdb; color: #8f2318; }
+.compare .solution h3 { background: #dcece2; color: #0d4a30; }
+.compare ul { margin: 0; padding-left: 1.15rem; }
+.compare li { margin-bottom: 0.55rem; }
+.compare li::marker { color: var(--ink-soft); }
+
+/* 7. WORKFLOW STEPS */
+.step { display: grid; grid-template-columns: 3.75rem 1fr; gap: 1.5rem; }
+
+/* The number is drawn, not printed: dashed circle, marker font, a
+   slight tilt, and a second colour peeking out behind it. */
+.step-num {
+  position: relative;
+  width: 3.25rem;
+  height: 3.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2.5px dashed var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.9rem;
+  line-height: 1;
+  transform: rotate(-6deg);
+  box-shadow: -3px 3px 0 var(--sign);
+}
+
+/* 8. TABLES AND CODE */
+.table-scroll { overflow-x: auto; margin: 1.25rem 0; }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+caption {
+  text-align: left;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+  padding-bottom: 0.45rem;
+}
+th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.85rem; }
+/* Ledger rules: a heavy line under the header, hair lines between rows */
+th {
+  font-family: var(--font-head);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink);
+  background: var(--paper-2);
+  border-bottom: 2px solid var(--ink);
+}
+td { border-bottom: 1px solid var(--line); }
+tbody tr:nth-child(even) td { background: #fdfaf1; }
+
+/* Code looks like a printout, not a terminal */
+pre {
+  background: #fffdf5;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--red);
+  border-radius: 2px;
+  padding: 1rem 1.2rem;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  box-shadow: 4px 4px 0 rgba(31, 27, 22, 0.06);
+}
+code { font-family: Consolas, "Courier New", monospace; }
+p code, li code, td code {
+  background: #efe7d3;
+  padding: 0.08rem 0.35rem;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* 9. CALLOUTS AND LISTS */
+/* A note taped to the page */
+.note {
+  position: relative;
+  background: #fff9e3;
+  border: 1px solid #e6d6a4;
+  border-radius: 2px;
+  padding: 1.35rem 1.25rem 1rem;
+  margin: 1.75rem 0;
+  transform: rotate(-0.7deg);
+  box-shadow: 3px 4px 0 rgba(31, 27, 22, 0.08);
+}
+.note::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 92px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-2.5deg);
+  background: rgba(245, 184, 0, 0.42);
+  border-left: 1px dashed rgba(31, 27, 22, 0.18);
+  border-right: 1px dashed rgba(31, 27, 22, 0.18);
+}
+.note p { font-size: 1.02rem; }
+.note p:last-child { margin-bottom: 0; }
+
+.checklist { list-style: none; margin: 0 0 1rem; padding: 0; }
+.checklist li { position: relative; padding-left: 1.9rem; margin-bottom: 0.65rem; }
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 1.05rem;
+  height: 1.05rem;
+  background: var(--tick) no-repeat center / contain;
+}
+
+/* 10. FOOTER */
+.site-footer {
+  background: var(--ink);
+  color: #cfc6b5;
+  padding: 2.25rem 0;
+  font-size: 0.95rem;
+  border-top: 3px solid var(--sign);
+}
+.site-footer p { margin: 0 0 0.45rem; max-width: 78ch; }
+.site-footer strong { color: var(--paper); font-family: var(--font-head); }
+
+/* 11. RESPONSIVE */
+@media (max-width: 760px) {
+  body { font-size: 1.06rem; }
+  .hero-grid, .compare, .split { grid-template-columns: 1fr; }
+  .hero { padding: 2.5rem 0; }
+  .section { padding: 2.75rem 0; }
+  .section-alt { padding: 3rem 0; }
+  .main-nav { justify-content: center; }
+  .step { grid-template-columns: 1fr; gap: 0.85rem; }
+  .step-num { width: 2.8rem; height: 2.8rem; font-size: 1.6rem; }
+  .hero figure, .hero figure img { transform: none; }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ================================================================
+   12. MOBILE WIDTH + RESPONSIVE LAYOUT FIX
+   ----------------------------------------------------------------
+   Keeps every main page region at the viewport width and prevents
+   grid/flex children from forcing the document into a narrow column.
+   Existing desktop styling remains in place.
+   ================================================================ */
+
+html {
+  width: 100%;
+  min-width: 320px;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+*, *::before, *::after {
+  min-width: 0;
+}
+
+.site-header,
+main,
+.site-footer,
+.hero,
+.section,
+.section-alt {
+  width: 100%;
+  max-width: 100%;
+}
+
+.main-nav {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.hero-grid,
+.grid,
+.compare,
+.split,
+.step {
+  min-width: 0;
+}
+
+.hero-grid > *,
+.grid > *,
+.compare > *,
+.split > *,
+.step > * {
+  min-width: 0;
+}
+
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+}
+
+/* Tablet and phone layouts */
+@media (max-width: 760px) {
+  body {
+    font-size: 1.06rem;
+  }
+
+  .site-header,
+  main,
+  .site-footer,
+  .hero,
+  .section,
+  .section-alt {
+    width: 100%;
+  }
+
+  .main-nav {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .brand {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.1rem;
+  }
+
+  .nav-links a {
+    padding: 0.45rem 0.65rem;
+    white-space: nowrap;
+  }
+
+  .wrap {
+    width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .hero-grid,
+  .compare,
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .grid > .card:nth-child(even) {
+    transform: none;
+  }
+
+  .hero {
+    padding: 2.5rem 0;
+  }
+
+  .hero figure,
+  .hero figure img {
+    width: 100%;
+    max-width: 100%;
+    transform: none;
+  }
+
+  .hero figure img {
+    height: auto;
+    object-fit: cover;
+  }
+
+  .section {
+    padding: 2.75rem 0;
+  }
+
+  .section-alt {
+    padding: 3rem 0;
+  }
+
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .step > div {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .step-num {
+    width: 2.8rem;
+    height: 2.8rem;
+    font-size: 1.6rem;
+  }
+
+  /* Keep the full table readable; swipe horizontally when needed. */
+  .table-scroll {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-scroll table {
+    width: 100%;
+    min-width: 640px;
+  }
+
+  th,
+  td {
+    padding: 0.65rem 0.75rem;
+  }
+
+  /* Long formulas and folder trees scroll inside their own boxes. */
+  pre {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre;
+    overflow-wrap: normal;
+    word-break: normal;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .note {
+    max-width: 100%;
+    transform: none;
+  }
+
+  .btn-row {
+    gap: 0.65rem;
+  }
+
+  .site-footer {
+    padding: 2rem 0;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 380px) {
+  .wrap {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  h1 {
+    font-size: clamp(1.9rem, 9vw, 2.4rem);
+  }
+
+  h2 {
+    font-size: clamp(1.45rem, 7vw, 1.8rem);
+  }
+
+  .nav-links a {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    font-size: 0.88rem;
+  }
+
+  .btn {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.92rem;
+  }
+}

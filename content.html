@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How a sari-sari store connects Google Forms, Sheets, and Drive into one order-to-report workflow.">
+  <title>3-Tool Workflow | Digital Business Operations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER + STICKY NAVIGATION ===== -->
+  <header class="site-header">
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">Digital Business Operations</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="content.html" aria-current="page">3-Tool Workflow</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== INTRO + WORKFLOW DIAGRAM ===== -->
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <h1 id="page-title">The 3-tool workflow: Forms, Sheets, Drive</h1>
+        <p class="lead">Every order passes through the same three stops. Nothing is retyped, so mistakes drop and the owner gets time back.</p>
+        <figure>
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDQwIiBoZWlnaHQ9IjQyMCIgdmlld0JveD0iMCAwIDE0NDAgNDIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPkdvb2dsZSBGb3JtcyB0byBHb29nbGUgU2hlZXRzIHRvIEdvb2dsZSBEcml2ZSB3b3JrZmxvdzwvdGl0bGU+CjxkZXNjIGlkPSJkZXNjIj5BIHNpbXBsZSBwcm9jZXNzIGRpYWdyYW0gc2hvd2luZyBhbiBvcmRlciBzdWJtaXR0ZWQgaW4gR29vZ2xlIEZvcm1zLCByZWNvcmRlZCBpbiBHb29nbGUgU2hlZXRzLCBhbmQgb3JnYW5pemVkIGluIEdvb2dsZSBEcml2ZS48L2Rlc2M+CjxyZWN0IHdpZHRoPSIxNDQwIiBoZWlnaHQ9IjQyMCIgcng9IjE4IiBmaWxsPSIjZmZmZGY3Ii8+CjxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIj4KICA8cmVjdCB4PSI2NSIgeT0iNzAiIHdpZHRoPSIzMzAiIGhlaWdodD0iMjcwIiByeD0iMTgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2Q5ZDJjNCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHJlY3QgeD0iNTU1IiB5PSI3MCIgd2lkdGg9IjMzMCIgaGVpZ2h0PSIyNzAiIHJ4PSIxOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDlkMmM0IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cmVjdCB4PSIxMDQ1IiB5PSI3MCIgd2lkdGg9IjMzMCIgaGVpZ2h0PSIyNzAiIHJ4PSIxOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDlkMmM0IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxODAgMTEyKSI+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwNSIgcng9IjEyIiBmaWxsPSIjNjczYWI3Ii8+CiAgICA8cGF0aCBkPSJNMjUgMjhoNTBNMjUgNDhoNTBNMjUgNjhoMzQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik03MyAwdjI0aDI3IiBmaWxsPSIjOGM2OGNmIi8+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY3MCAxMTIpIj4KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTA1IiByeD0iMTIiIGZpbGw9IiMxODgwMzgiLz4KICAgIDxwYXRoIGQ9Ik0xOCAyNGg2NE0xOCA0OGg2NE0xOCA3Mmg2NE0zOSAxMnY3NU02MSAxMnY3NSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIG9wYWNpdHk9Ii45NSIvPgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTYwIDExMikiPgogICAgPHBhdGggZD0iTTggMjJoNDhsMTggMTh2NjZIOHoiIGZpbGw9IiM0Mjg1ZjQiLz4KICAgIDxwYXRoIGQ9Ik01NiAyMnYyMGgxOCIgZmlsbD0iI2E4YzdmYSIvPgogICAgPHBhdGggZD0iTTI0IDYyaDM0TTI0IDc4aDM0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPC9nPgogIDxnIGZpbGw9IiMxZjFiMTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPgogICAgPHRleHQgeD0iMjMwIiB5PSIyNjUiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI3MDAiPkdvb2dsZSBGb3JtczwvdGV4dD4KICAgIDx0ZXh0IHg9IjIzMCIgeT0iMzAwIiBmb250LXNpemU9IjIxIiBmaWxsPSIjNmI2MTUzIj5Db2xsZWN0IGVhY2ggb3JkZXI8L3RleHQ+CiAgICA8dGV4dCB4PSI3MjAiIHk9IjI2NSIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9IjcwMCI+R29vZ2xlIFNoZWV0czwvdGV4dD4KICAgIDx0ZXh0IHg9IjcyMCIgeT0iMzAwIiBmb250LXNpemU9IjIxIiBmaWxsPSIjNmI2MTUzIj5SZWNvcmQgYW5kIHRvdGFsIG9yZGVyczwvdGV4dD4KICAgIDx0ZXh0IHg9IjEyMTAiIHk9IjI2NSIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9IjcwMCI+R29vZ2xlIERyaXZlPC90ZXh0PgogICAgPHRleHQgeD0iMTIxMCIgeT0iMzAwIiBmb250LXNpemU9IjIxIiBmaWxsPSIjNmI2MTUzIj5TYXZlIHJlcG9ydHMgYW5kIHJlY2VpcHRzPC90ZXh0PgogIDwvZz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM2YjYxNTMiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik00MjAgMjA1aDEwNW0tMjItMjIgMjIgMjItMjIgMjIiLz4KICAgIDxwYXRoIGQ9Ik05MTAgMjA1aDEwNW0tMjItMjIgMjIgMjItMjIgMjIiLz4KICA8L2c+CjwvZz4KPC9zdmc+" width="720" height="200"
+               alt="Flow diagram: a Google Form sends each order to a Google Sheet, which saves reports and receipts to a Google Drive folder">
+          <figcaption>How one order travels through the store's system.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== STEP 1: GOOGLE FORMS ===== -->
+    <section class="section" id="forms" aria-labelledby="forms-title">
+      <div class="wrap step">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="forms-title">Google Forms: capture the order</h2>
+          <p>A Google Form replaces the text-message order. Students open one short link, choose an item, and submit. Each response is time-stamped automatically.</p>
+          <div class="table-scroll">
+            <table>
+              <caption>Questions in the pre-order form</caption>
+              <thead>
+                <tr><th scope="col">Question</th><th scope="col">Type</th><th scope="col">Why it matters</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Item ordered</td><td>Dropdown</td><td>One item per response keeps the Sheet clean and easy to total.</td></tr>
+                <tr><td>Quantity</td><td>Short answer (number)</td><td>Gives an exact count for restocking.</td></tr>
+                <tr><td>Pickup time</td><td>Dropdown</td><td>Lets the store prepare orders between classes.</td></tr>
+                <tr><td>Name</td><td>Short answer</td><td>Identifies the buyer. Nothing more is collected.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 2: GOOGLE SHEETS ===== -->
+    <section class="section section-alt" id="sheets" aria-labelledby="sheets-title">
+      <div class="wrap step">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="sheets-title">Google Sheets: track and total</h2>
+          <p>In the form's Responses tab, choose Link to Sheets. Each new order then appears as a new row. The sheet assumes columns A to E: Timestamp, Name, Item, Quantity, Pickup time.</p>
+          <p>Three formulas do most of the work:</p>
+<pre><code>=SUMIF(Responses!C:C, "Instant noodles", Responses!D:D)
+  (total packs of noodles ordered)
+
+=IF(B2&lt;=5, "Restock now", "OK")
+  (low-stock flag; B2 is stock on hand in the Inventory tab)
+
+=QUERY(Responses!A:E, "select C, sum(D) group by C order by sum(D) desc", 1)
+  (best-sellers list, highest first)</code></pre>
+          <div class="note">
+            <p>Add conditional formatting so "Restock now" turns red. The owner can see at a glance what to buy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 3: GOOGLE DRIVE ===== -->
+    <section class="section" id="drive" aria-labelledby="drive-title">
+      <div class="wrap step">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div>
+          <h2 id="drive-title">Google Drive: organize and share</h2>
+          <p>Drive holds the form, the sheet, and everything around them. One folder structure means any helper can find a file in seconds.</p>
+<pre><code>Campus Corner Store/
+├── 01 Price List and Menu
+├── 02 Order Form and Sheet
+├── 03 Receipts and Supplier Invoices
+├── 04 Weekly Reports
+└── 05 Photos for Business Profile</code></pre>
+          <p>Share the main folder with Editor access for staff and Viewer access for anyone who only needs to read. Version history lets the owner restore an earlier copy if someone deletes a row by mistake.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PUTTING IT TOGETHER ===== -->
+    <section class="section section-alt" aria-labelledby="together-title">
+      <div class="wrap">
+        <h2 id="together-title">One order, start to finish</h2>
+        <ol>
+          <li>A student submits the form at 9:40 pm for a pickup the next morning.</li>
+          <li>The Sheet adds a row, and the best-sellers and stock totals update.</li>
+          <li>The owner reads the day's list, packs the orders, and restocks flagged items.</li>
+          <li>On Sunday the owner saves a weekly report in the Drive folder.</li>
+        </ol>
+        <p>Next: <a href="resources.html">best practices and local discovery</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Digital Business Operations: Using Google Applications for Small Businesses</strong></p>
+      <p>Course code and title: IS111 Introduction to computing<br>School name: Davao Del Norte State College<br>Prepared by: Jhonrey Ebol, Tobey Toyogon, Marco Gualberto<br>Section: BSIS 1-E</p>
+      <p>Sample business for educational purposes. Google Forms, Sheets, Drive, and Business Profile are products of Google LLC.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
